@@ -2,8 +2,8 @@ import React from 'react'
 import { CloseIcon } from './Icons.jsx'
 
 /**
- * RubricModal – Transparent breakdown of the 5-pillar deterministic formula,
- * XYZ bullet rubric, and calibrated score tiers.
+ * RubricModal – Transparent breakdown of the 5-pillar deterministic formula
+ * and calibrated score tiers.
  */
 export default function RubricModal({ open, onClose }) {
   if (!open) return null
@@ -60,35 +60,19 @@ export default function RubricModal({ open, onClose }) {
           ))}
         </div>
 
-        {/* XYZ Formula */}
-        <div className="bg-apricot-soft border border-apricot rounded-xl p-4 space-y-1.5">
-          <h3 className="text-xs font-bold uppercase tracking-wide text-amber">
-            XYZ Engineering Bullet Rubric
-          </h3>
-          <p className="text-xs text-ink leading-relaxed font-mono">
-            [Ownership Action Verb] + [Technical Implementation / Stack] + [Quantified Outcome (%, ms, k+, Rank)]
-          </p>
-          <p className="text-xs text-ink-muted">
-            Bullets with verb + metric earn <strong>Strong XYZ</strong>; verb/tech without numbers are flagged <strong>Needs Metrics</strong>; clichés (e.g., &ldquo;worked on&rdquo;, &ldquo;team player&rdquo;) are marked <strong>Weak / Passive</strong>.
-          </p>
-        </div>
-
         {/* Calibration Tiers */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <div className="bg-red-50 border border-red-200 rounded-xl p-3">
             <p className="font-mono font-bold text-red-700">8 – 18 / 100</p>
             <p className="font-semibold text-ink mt-0.5">Dummy / NULL Template</p>
-            <p className="text-ink-muted mt-1">Placeholders &amp; NULL markers are stripped before scoring.</p>
           </div>
           <div className="bg-apricot-soft border border-apricot rounded-xl p-3">
             <p className="font-mono font-bold text-amber">48 – 62 / 100</p>
             <p className="font-semibold text-ink mt-0.5">Average Student Draft</p>
-            <p className="text-ink-muted mt-1">Valid sections &amp; basic skills, missing metrics and dev links.</p>
           </div>
           <div className="bg-sage-soft border border-sage-border rounded-xl p-3">
             <p className="font-mono font-bold text-sage">85 – 96 / 100</p>
             <p className="font-semibold text-ink mt-0.5">Strong ATS-Ready</p>
-            <p className="text-ink-muted mt-1">Multi-domain stack, Strong XYZ bullets, dates &amp; verified contacts.</p>
           </div>
         </div>
       </div>
