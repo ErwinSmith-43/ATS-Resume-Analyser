@@ -274,7 +274,7 @@ function addSlideChrome(slide, pptx, slideNum, titleText) {
     fill: { color: COLORS.amber },
     line: { type: 'none' },
   })
-  slide.addText('ATS Resume Analyser  •  Standalone Diagnostic Workbench', {
+  slide.addText('ATS Resume Analyser  •  Standalone ATS Evaluator', {
     x: 0.55, y: 0.18, w: 8.8, h: 0.45,
     fontSize: 18, bold: true, color: COLORS.surface, fontFace: 'Calibri',
   })
@@ -293,7 +293,7 @@ function addSlideChrome(slide, pptx, slideNum, titleText) {
     fill: { color: COLORS.border },
     line: { type: 'none' },
   })
-  slide.addText('B.Tech SE Group Project  •  5-Pillar Deterministic ATS Engine & XYZ Bullet Grader  •  100% Client-Side', {
+  slide.addText('B.Tech SE Group Project  •  5-Pillar Deterministic ATS Engine  •  100% Client-Side', {
     x: 0.5, y: 7.14, w: 12.3, h: 0.3,
     fontSize: 10, color: COLORS.muted, align: 'center', fontFace: 'Calibri',
   })
@@ -303,7 +303,7 @@ async function generatePptx() {
   const pptx = new PptxGenJS()
   pptx.layout = 'LAYOUT_WIDE'
   pptx.author = 'yashwin-g'
-  pptx.title = 'ATS Resume Analyser — Standalone Diagnostic Workbench'
+  pptx.title = 'ATS Resume Analyser — Standalone ATS Evaluator'
 
   // ── Slide 1: The Problem ──
   const s1 = pptx.addSlide()
@@ -351,8 +351,8 @@ async function generatePptx() {
   )
   const mCards = [
     ['250 : 1', 'Placement Funnel Bottleneck', 'High applicant volume forces companies to rely on deterministic resume parsers first.'],
-    ['0%', 'Actionable Portal Feedback', 'Rejection emails never explain which bullet lacked metrics or which section failed parsing.'],
-    ['Live Delta', 'Iterative Self-Audit', 'Students need instant, private feedback showing +pts gained as they rewrite bullets.'],
+    ['0%', 'Actionable Portal Feedback', 'Rejection emails never explain which section failed parsing or which skill domains are missing.'],
+    ['Score Delta', 'Iterative Self-Audit', 'Students save named versions locally and track +pts gained as they refine their resume.'],
   ]
   mCards.forEach(([big, head, desc], i) => {
     const x = 0.55 + i * 4.15
@@ -372,7 +372,7 @@ async function generatePptx() {
     ['1. Placeholder Filter', 'Sanitizes NULL, example.com & dummy tokens so templates earn 0 credit.'],
     ['2. Section & Date Parser', 'Anti-empty (>=25 chars) section check, bullet extractor & date validator.'],
     ['3. 180+ Skill Ontology', 'Canonicalizes aliases across 6 CS domains without double-counting.'],
-    ['4. XYZ Bullet & Scorer', 'Grades every bullet (Strong XYZ / Needs Metrics / Weak) across 5 pillars.'],
+    ['4. Bullet & 5-Pillar Scorer', 'Evaluates XYZ metrics, ownership verbs & clichés across 5 calibrated pillars.'],
   ]
   pipe.forEach(([title, body], i) => {
     const x = 0.55 + i * 3.12
@@ -387,14 +387,14 @@ async function generatePptx() {
     x: 0.55, y: 4.18, w: 12.23, h: 2.55,
     fill: { color: COLORS.apriSoft }, line: { color: COLORS.apricot, width: 1 }, rectRadius: 0.12,
   })
-  s3.addText('Role of Software Engineering Discipline & Workbench Architecture', {
+  s3.addText('Role of Software Engineering Discipline & Application Architecture', {
     x: 0.85, y: 4.34, w: 11.6, h: 0.4, fontSize: 15.5, bold: true, color: COLORS.amber, fontFace: 'Calibri',
   })
   s3.addText(
     [
-      { text: '5-Pillar Weighting (100 pts): 25% Skills & Domains • 20% Sections & Dates • 25% Impact • 15% XYZ Bullets • 15% Hygiene.\n', options: { bullet: true } },
-      { text: '4-Tab Diagnostic Workbench: Overview & Quick Wins, Bullet Grader (XYZ), 6-Domain Skill Matrix, and ATS Parser X-Ray.\n', options: { bullet: true } },
-      { text: 'Live Score-Delta Tracking & Export: Real-time Auto-Analyze toggle tracks +pts improved and exports Markdown reports.\n', options: { bullet: true } },
+      { text: '5-Pillar Weighting (100 pts): 25% Skills & Domains • 20% Sections & Dates • 25% Impact • 15% Bullet Quality • 15% Hygiene.\n', options: { bullet: true } },
+      { text: '2-Tab Diagnostic UI: Skills & Domain Matrix (6 CS domains, 180+ skills, catalog hints) and ATS Parser X-Ray.\n', options: { bullet: true } },
+      { text: 'Version History & PDF Export: Manual Saved Versions (localStorage) with Score Delta (+pts), Scoring Index modal & jsPDF export.\n', options: { bullet: true } },
       { text: '12 Automated node:test Assertions & Clean 4-Member Git Workflow: Strict SRS scoping and modular decoupling.', options: { bullet: true } },
     ],
     { x: 0.85, y: 4.82, w: 11.6, h: 1.8, fontSize: 13, color: COLORS.ink, paraSpaceAfter: 6, fontFace: 'Calibri' }
@@ -415,10 +415,10 @@ async function generatePptx() {
     ['LLM / ChatGPT API Wrapper', '2–5 sec', 'No (random drift)', 'Hallucinates / inconsistent', 'Uploads PII / Paid API'],
     ['Heavy Local ML / NLP Model', '500ms+', 'Mostly', 'Opaque weights / large bundle', 'Slow cold start'],
     [
-      { text: 'Our 5-Pillar XYZ Rule Engine', options: { bold: true, color: COLORS.amber, fill: { color: COLORS.apriSoft } } },
+      { text: 'Our 5-Pillar Rule Engine', options: { bold: true, color: COLORS.amber, fill: { color: COLORS.apriSoft } } },
       { text: '< 20 ms', options: { bold: true, fill: { color: COLORS.apriSoft } } },
       { text: '100% Exact', options: { bold: true, fill: { color: COLORS.apriSoft } } },
-      { text: 'Line-by-line XYZ + Anti-NULL', options: { bold: true, fill: { color: COLORS.apriSoft } } },
+      { text: 'XYZ Metrics + Anti-NULL', options: { bold: true, fill: { color: COLORS.apriSoft } } },
       { text: '100% Client-Side / Free', options: { bold: true, fill: { color: COLORS.apriSoft } } },
     ],
   ]
@@ -430,7 +430,7 @@ async function generatePptx() {
     valign: 'middle',
   })
   s4.addText(
-    'Design Decision: Modular deterministic rules evaluate every bullet against the XYZ rubric and catch NULL/placeholder templates without external AI servers.',
+    'Design Decision: Modular deterministic rules evaluate skills, dates, metrics & XYZ bullets and catch NULL/placeholder templates without external AI servers.',
     { x: 0.55, y: 5.75, w: 12.2, h: 0.8, fontSize: 15, italic: true, color: COLORS.muted, fontFace: 'Calibri' }
   )
 
@@ -439,7 +439,7 @@ async function generatePptx() {
   addSlideChrome(s5, pptx, 5, '5. Outcomes & Calibrated Verification Results')
   const tiers = [
     ['8–18 / 100', 'Dummy / NULL Template', 'Sanitizes placeholder contacts, Month 2025 & NULL sections; flags Incomplete.', COLORS.apriSoft, COLORS.amber],
-    ['48–62 / 100', 'Average Student Draft', 'Verifies core sections & dates, pinpoints Weak/Needs-Metrics bullets & +pts Quick Wins.', COLORS.surface, COLORS.apricot],
+    ['48–62 / 100', 'Average Student Draft', 'Verifies core sections & dates, surfaces missing skill domains, metric gaps & section ratings.', COLORS.surface, COLORS.apricot],
     ['85–96 / 100', 'Strong B.Tech Resume', 'Validates 18+ canonical skills across 6 domains, Strong XYZ bullets, dates & links.', COLORS.sageSoft, COLORS.sage],
   ]
   tiers.forEach(([score, name, desc, bg, accent], i) => {
@@ -457,7 +457,7 @@ async function generatePptx() {
     fill: { color: COLORS.surface }, line: { color: COLORS.border, width: 1 }, rectRadius: 0.12,
   })
   s5.addText(
-    'Verified Results:  180+ skills across 6 CS domains  •  Line-by-line XYZ bullet grader  •  < 20 ms local runtime  •  12/12 node:test cases passing',
+    'Verified Results:  180+ skills across 6 CS domains  •  5-Pillar deterministic scoring  •  < 20 ms local runtime  •  12/12 node:test cases passing',
     { x: 0.85, y: 5.4, w: 11.6, h: 0.9, fontSize: 14.5, bold: true, color: COLORS.ink, align: 'center', fontFace: 'Calibri' }
   )
 
@@ -465,10 +465,10 @@ async function generatePptx() {
   const s6 = pptx.addSlide()
   addSlideChrome(s6, pptx, 6, '6. Innovation: Why Different (Not a ChatGPT Wrapper)')
   const pillars = [
-    ['Anti-Placeholder Parser X-Ray', 'Shows exact ATS bot extraction: strips NULL/dummy tokens, validates >=25-char sections, and rejects fake dates like Month 2025.'],
-    ['Line-by-Line XYZ Bullet Grader', 'Grades each bullet (Strong XYZ, Needs Metrics, Weak/Passive), penalizes clichés (-1.5 pts), and gives tailored rewrite patterns.'],
-    ['Live Score-Delta Workbench', 'Real-time Auto-Analyze tracks +pts improved as students edit bullets, backed by High-ROI Quick Wins and .md audit export.'],
-    ['100% Browser Privacy & Zero Drift', 'pdfjs-dist parsing and 5-pillar scoring run strictly on-device with zero LLM hallucinations, zero API keys, and exact reproducibility.'],
+    ['Anti-Placeholder Parser X-Ray', 'Shows exact ATS extraction: strips NULL/dummy tokens, validates >=25-char sections, rejects Month 2025 & rates Experience/Achievements/PoR.'],
+    ['5-Pillar Calibrated Engine', 'Maps 180+ canonical skills across 6 CS domains with alias normalization, quantified metrics, ownership verbs & cliché penalties.'],
+    ['Version History & PDF Export', 'Save and rename resume snapshots in localStorage, track Score Delta (+pts), inspect the Scoring Index, and export clean PDFs via jsPDF.'],
+    ['100% Browser Privacy & Zero Drift', 'pdfjs-dist parsing, scoring & PDF export run strictly on-device with zero LLM hallucinations, zero API keys & exact reproducibility.'],
   ]
   pillars.forEach(([title, desc], i) => {
     const col = i % 2
